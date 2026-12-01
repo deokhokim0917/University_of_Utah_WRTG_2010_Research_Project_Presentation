@@ -6,6 +6,8 @@ Web build:     pip install pygbag      then   pygbag .   (from the repo root)
 """
 import asyncio
 
+import pygame  # noqa: F401  (imported here so the pygbag web build knows to load pygame-ce)
+
 from src.game import main
 
 if __name__ == "__main__":
