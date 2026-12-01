@@ -9,14 +9,20 @@ You are a nameless inspector at a chip fab and a power utility. AI copilots draf
 grid orders; you check each one against its spec, the rulebook, and the research before it reaches the
 factory. Every ticket is built on one of the 13 sources in the final paper.
 
-## Run it
+## Play it
+
+**In your browser:** https://deokhokim0917.github.io/University_of_Utah_WRTG_2010_Research_Project_Presentation/
+(click the page once to start; the first load takes a little while)
+
+**On your computer:**
 
 ```bash
 pip install pygame-ce
 python main.py
 ```
 
-Web build (optional, for GitHub Pages): `pip install pygbag`, then `pygbag .` from the repo root.
+The web version is built automatically with pygbag and published to GitHub Pages on every push
+to `main` (see `.github/workflows/web.yml`).
 
 ## The flow
 
@@ -93,3 +99,9 @@ and coverage curves are illustrative game props. The newspaper, the fab, and the
 Dr. Segal appears as herself, with her permission.
 
 Development assisted by Claude (AI).
+
+## License
+
+The source code is MIT-licensed (see `LICENSE`). The research paper text (`src/paper.py`), the pixel art
+in `assets/images/`, and Dr. Segal's likeness are **not** covered by that license and remain all rights
+reserved. The bundled DejaVu Sans Mono font has its own free license (`assets/fonts/DejaVu-LICENSE.txt`).

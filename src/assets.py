@@ -2,7 +2,7 @@
 import os
 import pygame
 
-from .config import FONT_PATH, IMAGE_DIR, WIDTH, HEIGHT
+from .config import FONT_PATH, FONT_BOLD_PATH, IMAGE_DIR, WIDTH, HEIGHT
 
 # name -> (size, fit mode). "cover" fills and center-crops (backgrounds);
 # "contain" trims transparent margins and letterboxes inside the box (sprites, stamps).
@@ -141,9 +141,10 @@ class Fonts:
 
 
 def get_font(size, bold=False):
-    if os.path.exists(FONT_PATH):
+    path = FONT_BOLD_PATH if bold and os.path.exists(FONT_BOLD_PATH) else FONT_PATH
+    if os.path.exists(path):
         try:
-            return pygame.font.Font(FONT_PATH, size)
+            return pygame.font.Font(path, size)
         except Exception:
             pass
     try:

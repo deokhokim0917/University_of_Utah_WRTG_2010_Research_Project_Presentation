@@ -12,7 +12,8 @@ COURSE_TAG = "TAPE-OUT INSPECTOR  //  WRTG 2010"
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ASSET_DIR = os.path.join(ROOT_DIR, "assets")
 IMAGE_DIR = os.path.join(ASSET_DIR, "images")
-FONT_PATH = os.path.join(ASSET_DIR, "fonts", "pixel.ttf")
+FONT_PATH = os.path.join(ASSET_DIR, "fonts", "DejaVuSansMono.ttf")          # bundled so desktop + web look the same
+FONT_BOLD_PATH = os.path.join(ASSET_DIR, "fonts", "DejaVuSansMono-Bold.ttf")
 
 # --- Retro Industrial CRT Palette ---
 BG_DARK = (16, 20, 24)
