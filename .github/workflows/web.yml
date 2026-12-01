@@ -31,9 +31,9 @@ jobs:
           cp -r main.py src assets web/grounded/
       - name: Build with pygbag
         run: python -m pygbag --build --title "GROUNDED" web/grounded
-      - name: Black page background
+      - name: Black page background, keep 16:9
         run: |
-          sed -i 's#</head>#<style>html,body{background:\#000 !important;color:\#ccc;}</style></head>#' web/grounded/build/web/index.html
+          sed -i 's#</head>#<style>html,body{background:\#000 !important;color:\#ccc;} canvas.emscripten{width:min(100vw,calc(100vh*16/9)) !important;height:min(100vh,calc(100vw*9/16)) !important;}</style></head>#' web/grounded/build/web/index.html
           grep -c 'background:#000' web/grounded/build/web/index.html
       - uses: actions/upload-pages-artifact@v3
         with:
