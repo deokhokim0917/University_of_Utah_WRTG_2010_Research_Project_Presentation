@@ -2,12 +2,39 @@
 No audio files are needed (works the same in pygbag)."""
 import array
 import math
+import os
+import sys
 import pygame
+
+# On the web (pygbag / WebAssembly) live synthesis is too slow and stalls the audio, so the web
+# build plays pre-rendered copies of the same sounds from assets/audio (made by tools/bake_audio.py).
+_AUDIO_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "audio")
+WEB = sys.platform == "emscripten"
+BAKED = WEB and os.path.isdir(_AUDIO_DIR)
+
+
+def _baked(name):
+    """Load a pre-rendered sound, or None if it isn't there."""
+    path = os.path.join(_AUDIO_DIR, name + ".ogg")
+    if not os.path.exists(path):
+        return None
+    try:
+        return pygame.mixer.Sound(path)
+    except Exception:
+        return None
 
 
 def init_mixer():
     try:
-        pygame.mixer.init(frequency=22050, size=-16, channels=1)
+        if WEB:
+            # a bigger buffer keeps the browser's audio from running dry (crackles) on slow frames
+            try:
+                pygame.mixer.quit()
+            except Exception:
+                pass
+            pygame.mixer.init(frequency=44100, size=-16, channels=2, buffer=2048)
+        else:
+            pygame.mixer.init(frequency=22050, size=-16, channels=1)
     except Exception:
         pass
 
@@ -413,6 +440,15 @@ class Sfx:
         self._blip_i = 0
         if not sr:
             return
+        if BAKED:
+            for f in sorted(os.listdir(_AUDIO_DIR)):
+                if f.startswith("sfx_") and f.endswith(".ogg"):
+                    self.sounds[f[4:-4]] = _baked(f[:-4])
+            for cid in VOICES:
+                vs = [_baked("voice_%s_%d" % (cid, k)) for k in range(4)]
+                self.voices[cid] = [v for v in vs if v]
+            if self.sounds:
+                return
         C5, E5, G5, C6 = 523, 659, 784, 1047
         built = {
             "ok": (_ding(sr), 0.17),
@@ -757,6 +793,7 @@ class Music:
     def __init__(self, tracks=None, renderer=None, volume=None):
         self.tracks = tracks if tracks is not None else TRACKS
         self.raw = _render_ambience if renderer is render_ambience else _render_theme
+        self.prefix = "amb_" if renderer is render_ambience else "music_"
         if volume is not None:
             self.VOLUME = volume
         self.cache = {}
@@ -798,6 +835,11 @@ class Music:
         if not sr:
             self.cache[name] = None
             return None
+        if BAKED:
+            snd = _baked(self.prefix + name)
+            if snd is not None:
+                self.cache[name] = snd
+                return snd
         if _THREADS:
             with self.lock:
                 ready = name in self.samples

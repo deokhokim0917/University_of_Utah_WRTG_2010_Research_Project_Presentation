@@ -42,6 +42,8 @@ when you reject their work. Achievements come with pixel medals on the Evidence 
 
 All sound is synthesized in code: layered stamp hits, per-character typewriter voices, a lo-fi title
 theme, dark themes for the four desks, and desk ambience (cleanroom air, bench hum, server fans, rain).
+The browser version plays pre-rendered copies of the same sounds from `assets/audio/`
+(made with `python tools/bake_audio.py`), because live synthesis is too slow in WebAssembly.
 
 ## Controls
 
@@ -85,7 +87,8 @@ src/shifts.py        the four playable desks
 src/minigames.py     interrogation, timing diagram, Signal Lab, hints, grid rebalance
 src/view3d.py        tiny flat-shaded 3D renderer and the X-ray lens
 src/characters.py    the cast and procedural pixel portraits
-src/audio.py         synthesized sound effects, talk blips, chiptune music, ambience (no audio files)
+src/audio.py         synthesized sound effects, talk blips, chiptune music, ambience
+assets/audio/        pre-rendered .ogg copies for the web build (tools/bake_audio.py)
 src/ui.py            drawing helpers, fallback art, stamps, shutter transition
 assets/images/       pixel art (see README_ASSETS.txt and GPT_IMAGE_PROMPTS.md)
 ```
