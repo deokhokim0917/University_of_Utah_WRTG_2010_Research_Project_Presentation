@@ -14,6 +14,8 @@ factory. Every ticket is built on one of the 13 sources in the final paper.
 **In your browser:** https://deokhokim0917.github.io/University_of_Utah_WRTG_2010_Research_Project_Presentation/
 (click the page once to start; the first load takes a little while)
 
+**Player's guide (PDF):** [docs/GROUNDED_Players_Guide.pdf](docs/GROUNDED_Players_Guide.pdf): how each day works, every control, a clue for each ticket, and an answer key at the end.
+
 **On your computer:**
 
 ```bash
