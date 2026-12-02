@@ -15,7 +15,8 @@ BOOT_PAGES = [
         "title": "BRIDGING SILICON AND SYSTEMS",
         "subtitle": "How Generative AI Is Shaping Electrical Engineering  |  Deokho Kim, University of Utah",
         "body": (
-            "WELCOME, INSPECTOR.\n\n"
+            "HELLO, AND WELCOME! I'm Deokho Kim, an electrical and computer engineering student at the "
+            "University of Utah, and this game is my research presentation. Today, you are the inspector.\n\n"
             "RESEARCH QUESTION: How is generative AI reshaping electrical engineering?\n\n"
             "THESIS: Although unverified language models still produce technical hallucinations and "
             "intellectual property risks that prevent full autonomy, generative AI is advancing electrical "

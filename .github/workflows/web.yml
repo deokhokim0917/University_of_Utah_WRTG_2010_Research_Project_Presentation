@@ -33,7 +33,7 @@ jobs:
         run: python -m pygbag --build --title "GROUNDED" web/grounded
       - name: Black page background, keep 16:9
         run: |
-          sed -i 's#</head>#<style>html,body{background:\#000 !important;color:\#ccc;} canvas.emscripten{width:min(100vw,calc(100vh*16/9)) !important;height:min(100vh,calc(100vw*9/16)) !important;}</style></head>#' web/grounded/build/web/index.html
+          sed -i 's#</head>#<style>html,body{background:\#000 !important;color:\#ccc;} canvas.emscripten{width:min(86vw,calc(86vh*16/9)) !important;height:min(86vh,calc(86vw*9/16)) !important;box-shadow:0 0 0 1px \#2a3a30,0 0 40px rgba(60,220,130,.12);}</style></head>#' web/grounded/build/web/index.html
           grep -c 'background:#000' web/grounded/build/web/index.html
       - uses: actions/upload-pages-artifact@v3
         with:
