@@ -9,6 +9,12 @@ You are a nameless inspector at a chip fab and a power utility. AI copilots draf
 grid orders; you check each one against its spec, the rulebook, and the research before it reaches the
 factory. Every ticket is built on one of the 13 sources in the final paper.
 
+## Watch the presentation
+
+[![Watch the GROUNDED presentation on YouTube](https://img.youtube.com/vi/mNjEXJT0cbQ/maxresdefault.jpg)](https://youtu.be/mNjEXJT0cbQ)
+
+**YouTube:** https://youtu.be/mNjEXJT0cbQ: a narrated walkthrough of the whole game and research paper (about 5 minutes).
+
 ## Play it
 
 **In your browser:** https://deokhokim0917.github.io/University_of_Utah_WRTG_2010_Research_Project_Presentation/
